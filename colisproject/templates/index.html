@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+        <h1>colisApps</h1>
+    <p>Bienvenue sur le site de livraison de colis !</p>
+    {%if nb_colis == 0%}
+        <p>Il n'y a actuellement aucun colis dans l'entrepôt {{ nom_entrepot }}.</p>
+        {%else%}
+        <p>Il y a actuellement {{ nb_colis }} colis dans l'entrepôt {{ nom_entrepot }}.</p>
+    <a href="/parcels">Voir la liste des colis</a>
+        {%endif%}
+     <p> ><a href="/register">Ajouter un colis</a></p>
+     <p><a href="/tracking">Suivre un colis</a></p>
+    
+{% endblock %}

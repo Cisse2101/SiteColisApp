@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Suivi d'un colis
+{% endblock %}
+
+{% block content %}
+<h1>Suivi d'un colis</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="tracking_number" placeholder="Numéro du colis" />
+    <button type="submit">Suivre le colis</button>
+</form>
+
+{% if parcel %}
+    <h2>Colis trouvé ✅</h2>
+
+    <p><strong>Numéro :</strong> {{ parcel.num_colis }}</p>
+    <p><strong>Type :</strong> {{ parcel.type_colis }}</p>
+    <p><strong>Statut :</strong> {{ parcel.get_status_display }}</p>
+    <p><strong>Poids :</strong> {{ parcel.poids }} kg</p>
+    <p><strong>Adresse départ :</strong> {{ parcel.adresse_depart }}</p>
+    <p><strong>Adresse destination :</strong> {{ parcel.adresse_destination }}</p>
+    <p><strong>Date :</strong> {{ parcel.date }}</p>
+
+{% elif error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<a href="/">Accueil</a>
+{% endblock %}

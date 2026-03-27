@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Liste des colis{% endblock %}
+
+{% block content %}
+    <h1>Colis liste </h1>
+   {% for c in colis %}
+        <li>{{ c }}</li>
+    {% endfor %}
+     <a href="/">Retour à l'accueil</a>
+{% endblock %}
